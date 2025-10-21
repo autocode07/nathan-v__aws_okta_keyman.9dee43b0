@@ -261,12 +261,10 @@ class Session(object):
     def _print_creds(self):
         """ Print out the retrieved credentials to the screen
         """
-        cred_str = "AWS_ACCESS_KEY_ID = {}\n".format(self.creds['AccessKeyId'])
-        cred_str = "{}AWS_SECRET_ACCESS_KEY = {}\n".format(
-            cred_str, self.creds['SecretAccessKey'])
-        cred_str = "{}AWS_SESSION_TOKEN = {}".format(
-            cred_str, self.creds['SessionToken'])
-        LOG.info("AWS Credentials: \n\n\n{}\n\n".format(cred_str))
+        print("AWS_ACCESS_KEY_ID={}".format(self.creds['AccessKeyId']))
+        print("AWS_SECRET_ACCESS_KEY={}".format(self.creds['SecretAccessKey']))
+        print("AWS_SESSION_TOKEN={}".format(self.creds['SessionToken']))
+        print("Expiration: {}".format(self.creds['Expiration']))
 
     def generate_aws_console_url(self, issuer):
         """ Generate a URL for logging into the AWS console with the current
