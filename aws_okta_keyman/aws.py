@@ -166,7 +166,7 @@ class Session(object):
             expir = datetime.datetime.strptime(str(self.creds['Expiration']),
                                                '%Y-%m-%d %H:%M:%S+00:00')
 
-            return (now + offset) < expir
+            return (offset + now) < expir
         except (ValueError, TypeError):
             return False
 
